@@ -1,0 +1,11 @@
+(function(){const o=document.createElement("link").relList;if(o&&o.supports&&o.supports("modulepreload"))return;for(const t of document.querySelectorAll('link[rel="modulepreload"]'))c(t);new MutationObserver(t=>{for(const e of t)if(e.type==="childList")for(const l of e.addedNodes)l.tagName==="LINK"&&l.rel==="modulepreload"&&c(l)}).observe(document,{childList:!0,subtree:!0});function n(t){const e={};return t.integrity&&(e.integrity=t.integrity),t.referrerPolicy&&(e.referrerPolicy=t.referrerPolicy),t.crossOrigin==="use-credentials"?e.credentials="include":t.crossOrigin==="anonymous"?e.credentials="omit":e.credentials="same-origin",e}function c(t){if(t.ep)return;t.ep=!0;const e=n(t);fetch(t.href,e)}})();const i={dice:[1,1],rolling:!1};function a(r){return{1:["center"],2:["top-right","bottom-left"],3:["top-right","center","bottom-left"],4:["top-left","top-right","bottom-left","bottom-right"],5:["top-left","top-right","center","bottom-left","bottom-right"],6:["top-left","top-right","middle-left","middle-right","bottom-left","bottom-right"]}[r].map(n=>`<span class="pip ${n}"></span>`).join("")}function d(){const r=document.getElementById("dice1"),o=document.getElementById("dice2"),n=document.getElementById("total");r.innerHTML=a(i.dice[0]),o.innerHTML=a(i.dice[1]),n.textContent=`Total: ${i.dice[0]+i.dice[1]}`}function s(){return Math.floor(Math.random()*6)+1}async function m(){if(i.rolling)return;i.rolling=!0;const r=document.getElementById("rollBtn"),o=document.getElementById("dice1"),n=document.getElementById("dice2");r.classList.add("disabled"),o.classList.add("rolling"),n.classList.add("rolling");const c=1e3,t=50,e=c/t;for(let l=0;l<e;l++)i.dice=[s(),s()],d(),await new Promise(u=>setTimeout(u,t));i.dice=[s(),s()],d(),o.classList.remove("rolling"),n.classList.remove("rolling"),r.classList.remove("disabled"),i.rolling=!1}document.querySelector("#app").innerHTML=`
+  <div class="dice-roller">
+    <h1>🎲 Dice Roller</h1>
+    <div class="dice-container">
+      <div class="dice" id="dice1"></div>
+      <div class="dice" id="dice2"></div>
+    </div>
+    <div class="total" id="total">Total: 2</div>
+    <button id="rollBtn" type="button">Roll Dice!</button>
+  </div>
+`;d();document.getElementById("rollBtn").addEventListener("click",m);
